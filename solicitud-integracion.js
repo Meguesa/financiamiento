@@ -23,6 +23,38 @@
   let contexto = leerContextoUrl();
   let aplicando = false;
 
+  // Navigation only. Never reopen a new request or send/apply financing on return.
+  const volverSolicitud = document.getElementById('btnVolverSolicitud');
+  const retornoEstado = document.getElementById('finReturnStatus');
+  const avisarRetorno = (texto) => { if (retornoEstado) retornoEstado.textContent = texto; };
+  volverSolicitud?.addEventListener('click', () => {
+    if (aplicando) {
+      avisarRetorno('Espera la confirmación de la corrida antes de regresar.');
+      return;
+    }
+    let anterior;
+    try {
+      anterior = window.opener;
+      if (!anterior || anterior.closed || anterior.location.origin !== ORIGIN ||
+          !anterior.location.pathname.startsWith('/solicitud-venta/')) {
+        avisarRetorno('Selecciona la pestaña original de Solicitud de Venta. Esta ventana conservará tus datos.');
+        return;
+      }
+    } catch (_) {
+      avisarRetorno('Selecciona la pestaña original de Solicitud de Venta. Esta ventana conservará tus datos.');
+      return;
+    }
+    if (!window.confirm('¿Regresar a la solicitud original? Los cambios que no hayas aplicado se perderán al cerrar esta pestaña.')) return;
+    try {
+      anterior.focus();
+      window.close();
+    } catch (_) {
+      // Some browsers disallow closing/focusing windows. Leave the calculator intact.
+    }
+    avisarRetorno('Selecciona la pestaña original de Solicitud de Venta si el navegador no cerró esta ventana.');
+  });
+
+
   function numero(value) {
     const n = Number(value ?? 0);
     return Number.isFinite(n) ? n : 0;
