@@ -236,3 +236,30 @@ tbody tr:hover{ background:#f7f7f7; }
 @media (max-width: 720px) {
   .portal-toolbar-logo { width: 36px; height: 36px; flex-basis: 36px; }
 }
+
+/* JdJP UI v2: encabezado corporativo; sin cambios de lógica operativa. */
+.portal-toolbar .portal-toolbar-logo{width:52px;height:52px;flex:0 0 52px}
+.portal-toolbar .portal-toolbar-link.jdjp-portal-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#3a1109;background:#fff;border:1px solid #e3d3c8;border-radius:10px;font-weight:800;white-space:nowrap}
+.portal-toolbar .portal-toolbar-link.jdjp-portal-link:hover{background:#fff8e6;border-color:#fdbb2d}
+.portal-toolbar .jdjp-portal-short{display:none}
+.portal-toolbar .portal-toolbar-link.jdjp-portal-link:focus-visible,.portal-toolbar .account-trigger:focus-visible{outline:3px solid #225b8a!important;outline-offset:2px}
+.portal-toolbar .account-trigger{flex:none}
+
+@media(max-width:1000px){
+  .portal-toolbar .portal-toolbar-inner{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .portal-toolbar .portal-toolbar-context{display:none}
+  .portal-toolbar .portal-toolbar-actions{grid-column:2}
+}
+@media(max-width:720px){
+  .portal-toolbar .portal-toolbar-inner{width:calc(100% - 24px);min-height:76px;gap:6px}
+  .portal-toolbar .portal-toolbar-title-wrap{gap:8px;min-width:0}
+  .portal-toolbar .portal-toolbar-logo{width:36px;height:36px;flex:0 0 36px}
+  .portal-toolbar .portal-toolbar-title{min-width:0}
+  .portal-toolbar .portal-toolbar-title strong{font-size:18px;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+  .portal-toolbar .portal-toolbar-title span{display:none}
+  .portal-toolbar .portal-toolbar-actions{gap:6px}
+  .portal-toolbar .portal-toolbar-link.jdjp-portal-link{min-height:44px;padding:0 9px;font-size:13px}
+  .portal-toolbar .jdjp-portal-full{display:none}
+  .portal-toolbar .jdjp-portal-short{display:inline}
+  .portal-toolbar .account-trigger{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex-basis:44px!important}
+}
