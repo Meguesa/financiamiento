@@ -230,3 +230,9 @@ tbody tr:hover{ background:#f7f7f7; }
   .portal-toolbar-logo{width:46px;height:46px;flex-basis:46px;}
   .portal-toolbar-title strong{font-size:19px;}
 }
+
+.portal-toolbar-logo { width: 52px; height: 52px; flex: 0 0 52px; }
+.portal-toolbar-link:focus-visible { outline: 3px solid #225b8a; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .portal-toolbar-logo { width: 36px; height: 36px; flex-basis: 36px; }
+}
