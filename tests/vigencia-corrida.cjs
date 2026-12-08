@@ -9,7 +9,7 @@ const document = {
   readyState:'loading',
   head:{appendChild(){}},
   createElement(){return {}},
-  getElementById(id){if(!controls.has(id)) controls.set(id,{disabled:false,textContent:''});return controls.get(id)},
+  getElementById(id){if(!controls.has(id)) controls.set(id,{disabled:false,textContent:'',addEventListener(){}});return controls.get(id)},
   addEventListener(name,fn){(listeners[name]??=[]).push(fn)}
 };
 const window = {location:{search:'?integracion=solicitud&folio=SV-2026-000001&total=100000&enganche=20000',origin:'https://qa.example.invalid'},addEventListener(){},setInterval(){return 1}};
