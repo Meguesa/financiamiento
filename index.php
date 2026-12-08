@@ -271,7 +271,7 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
     });
   })();
   </script>
-  <script src="./solicitud-integracion.js?v=20261207-jdjp-ui-v3"></script>
+  <script src="./solicitud-integracion.js?v=20261208-vigencia-1"></script>
   <script src="./pdf-anualidades.js?v=20260902-pdf-anualidades-1"></script>
 </body>
 </html>

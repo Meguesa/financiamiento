@@ -23,6 +23,26 @@
   let contexto = leerContextoUrl();
   let aplicando = false;
 
+  // En una solicitud, cualquier edición posterior invalida la corrida mostrada.
+  // No modificar las fórmulas financieras ni el modo independiente.
+  const camposCorrida = new Set(['cliente','producto','total','enganchePct','engancheMonto','tasaAnual','meses','primerPago','pagosAnuales','importeAnualidad','fechaPrimerAnualidad']);
+  const camposAbono = new Set(['abonoPago','abonoExtra','abonoEfecto']);
+  function invalidarCorridaPorEdicion(event) {
+    const id = event.target?.id;
+    const cambiaBase = camposCorrida.has(id);
+    const cambiaAbono = camposAbono.has(id) && lastResult?.mode === 'abono';
+    if ((!cambiaBase && !cambiaAbono) || (!lastResult && !baseResult)) return;
+    lastResult = null;
+    if (cambiaBase) baseResult = null;
+    ['btnAplicarSolicitud','btnPDF','btnCompartir'].forEach(id => {
+      const boton = document.getElementById(id);
+      if (boton) boton.disabled = true;
+    });
+    estado('Los datos cambiaron. Vuelve a calcular la corrida antes de aplicarla a la solicitud.', 'warn');
+  }
+  document.addEventListener('input', invalidarCorridaPorEdicion);
+  document.addEventListener('change', invalidarCorridaPorEdicion);
+
   // Navigation only. Never reopen a new request or send/apply financing on return.
   const volverSolicitud = document.getElementById('btnVolverSolicitud');
   const retornoEstado = document.getElementById('finReturnStatus');
@@ -36,7 +56,7 @@
     try {
       anterior = window.opener;
       if (!anterior || anterior.closed || anterior.location.origin !== ORIGIN ||
-          !anterior.location.pathname.startsWith('/solicitud-venta/')) {
+          !/^\/solicitud-venta(?:-qa)?\//.test(anterior.location.pathname)) {
         avisarRetorno('Selecciona la pestaña original de Solicitud de Venta. Esta ventana conservará tus datos.');
         return;
       }
@@ -162,6 +182,7 @@
     aplicando = false;
     const boton = document.getElementById('btnAplicarSolicitud');
     if (boton) boton.disabled = !lastResult;
+    if (!lastResult) { estado('Los datos cambiaron. Vuelve a calcular antes de aplicar otra corrida.', 'warn'); return; }
     estado(msg.message || (msg.ok ? 'Corrida aplicada correctamente.' : 'No fue posible aplicar la corrida.'), msg.ok ? 'ok' : 'warn');
   }
 
@@ -183,6 +204,7 @@
       return;
     }
 
+    const resultadoAplicado = lastResult;
     aplicando = true;
     const boton = document.getElementById('btnAplicarSolicitud');
     if (boton) boton.disabled = true;
@@ -193,6 +215,7 @@
       if (!pdf?.blob) throw new Error('No fue posible generar el PDF de la corrida.');
 
       const pdfBuffer = await pdf.blob.arrayBuffer();
+      if (lastResult !== resultadoAplicado) throw new Error('La corrida cambió durante la generación del PDF. Vuelve a calcular y aplicar.');
       const primerPagoIso = formatDateISO(lastResult.primerPago);
       const payload = {
         type: MSG_APPLY,
