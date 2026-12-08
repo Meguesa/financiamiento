@@ -1,6 +1,8 @@
 name: Publicar Financiamiento independiente en cPanel
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   push:
     branches:
@@ -28,7 +30,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify:
+    name: Verificar vigencia de corrida sin publicar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          node --check app.js
+          node --check anualidades.js
+          node --check solicitud-integracion.js
+          node tests/vigencia-corrida.cjs
   deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     name: Validar y publicar Financiamiento
     runs-on: ubuntu-latest
     timeout-minutes: 12
