@@ -110,6 +110,20 @@ const ui = {
 let lastResult = null;     // lo que se está mostrando
 let baseResult = null;     // corrida base (sin abono) para simular sobre ella
 
+const PLAZO_HABITUAL_MESES = 48;
+
+function excedePlazoHabitual(meses) {
+  return Number(meses) > PLAZO_HABITUAL_MESES;
+}
+
+function actualizarAvisoPlazo() {
+  const aviso = document.getElementById('avisoPlazo');
+  if (!aviso || !ui.meses) return;
+  aviso.hidden = !excedePlazoHabitual(ui.meses.value);
+  aviso.textContent = aviso.hidden ? '' :
+    `El plazo máximo habitual de financiamiento es de ${PLAZO_HABITUAL_MESES} meses. Verifica las condiciones comerciales antes de continuar.`;
+}
+
 /* ===== Firma (canvas) ===== */
 const firmaPad = {
   canvas: null,
@@ -230,7 +244,20 @@ function getFirmaDataUrl(){
 
   if (ui.btnCalcular) ui.btnCalcular.addEventListener('click', (e) => { e.preventDefault(); calcular(); });
   if (ui.btnLimpiar) ui.btnLimpiar.addEventListener('click', (e) => { e.preventDefault(); limpiar(); });
-  if (ui.btnPDF) ui.btnPDF.addEventListener('click', (e) => { e.preventDefault(); generarPDF(); });
+  ui.meses?.addEventListener('input', actualizarAvisoPlazo);
+  actualizarAvisoPlazo();
+  if (ui.btnPDF) ui.btnPDF.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!lastResult) return;
+    const meses = lastResult.meses;
+    if (excedePlazoHabitual(meses) && !window.confirm(
+      'PLAZO SUPERIOR AL HABITUAL\n\n' +
+      `Esta corrida contempla ${meses} meses de financiamiento.\n` +
+      `El plazo máximo habitual es de ${PLAZO_HABITUAL_MESES} meses.\n\n` +
+      '¿Deseas continuar con la generación del PDF?'
+    )) return;
+    generarPDF();
+  });
   if (ui.btnCompartir) ui.btnCompartir.addEventListener('click', (e) => { e.preventDefault(); compartirCotizacion(); });
 
   if (ui.btnSimularAbono) ui.btnSimularAbono.addEventListener('click', (e) => { e.preventDefault(); simularAbonoCapital(); });
@@ -568,6 +595,7 @@ function limpiar(){
   if (ui.engancheMonto) ui.engancheMonto.value = '';
   if (ui.tasaAnual) ui.tasaAnual.value = '';
   if (ui.meses) ui.meses.value = '';
+  actualizarAvisoPlazo();
   if (ui.ivaPct) ui.ivaPct.value = String(IVA_RATE * 100);
   if (ui.diasPeriodo) ui.diasPeriodo.value = String(DIAS_PERIODO);
 
@@ -706,7 +734,26 @@ async function generarPDF(opts = {}){
     items.splice(3, 0, ...detalleAbono);
   }
 
+  if (excedePlazoHabitual(lastResult.meses)) {
+    items.push({
+      label: 'AVISO DE PLAZO',
+      value: `${lastResult.meses} meses. Máximo habitual: ${PLAZO_HABITUAL_MESES} meses.`,
+      avisoPlazo: true
+    });
+  }
+
   for (const it of items){
+    if (it.avisoPlazo) {
+      const colorAnterior = doc.getTextColor();
+      doc.setTextColor(145, 87, 0);
+      doc.setFont('helvetica', 'bold');
+      doc.text(it.label, labelX, y);
+      doc.text(it.value, valueX, y);
+      doc.setTextColor(colorAnterior);
+      doc.setFont('helvetica', 'normal');
+      y += lineH;
+      continue;
+    }
     doc.setFont('helvetica','bold');
     doc.text(it.label, labelX, y);
     doc.setFont('helvetica','normal');

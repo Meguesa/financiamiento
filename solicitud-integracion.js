@@ -4,7 +4,7 @@
   if (!window.__jdjpAnualidadesScriptSolicitado && !window.__jdjpAnualidadesFinanciamiento) {
     window.__jdjpAnualidadesScriptSolicitado = true;
     const script = document.createElement('script');
-    script.src = './anualidades.js?v=20261109-liquidacion-1';
+    script.src = './anualidades.js?v=20261222-anualidades-1';
     script.async = false;
     script.onerror = () => console.error('[Financiamiento] No fue posible cargar el modulo de anualidades.');
     document.head.appendChild(script);
