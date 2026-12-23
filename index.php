@@ -23,6 +23,20 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
   <!-- PDF -->
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    #avisoPlazo:not([hidden]) {
+      display: block;
+      margin-top: 6px;
+      padding: 10px 12px;
+      background-color: #fff8e1;
+      border: 1px solid #e8c969;
+      border-left: 4px solid #d69e19;
+      border-radius: 6px;
+      color: #76520a;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+  </style>
 </head>
 <body class="financing-page">
 <nav class="portal-toolbar" aria-label="Navegación del portal">
@@ -102,7 +116,8 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
 
         <label class="field">
           <span>Meses</span>
-          <input id="meses" type="number" inputmode="numeric" placeholder="Ej. 36" min="1" max="120" step="1" />
+          <input id="meses" type="number" inputmode="numeric" placeholder="Ej. 36" min="1" max="120" step="1" aria-describedby="avisoPlazo" />
+          <small id="avisoPlazo" role="status" aria-live="polite" hidden></small>
         </label>
 
         <label class="field">
@@ -216,7 +231,7 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
     </details>
   </footer>
 
-  <script src="./app.js?v=20261109-liquidacion-1"></script>
+  <script src="./app.js?v=20261222-anualidades-1"></script>
   <script>
   (() => {
     'use strict';
@@ -271,7 +286,7 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
     });
   })();
   </script>
-  <script src="./solicitud-integracion.js?v=20261208-vigencia-1"></script>
+  <script src="./solicitud-integracion.js?v=20261222-anualidades-1"></script>
   <script src="./pdf-anualidades.js?v=20260902-pdf-anualidades-1"></script>
 </body>
 </html>

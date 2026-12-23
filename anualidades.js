@@ -30,7 +30,7 @@
 
   function fechaPrimerAnualidadPredeterminada() {
     if (!ui.primerPago?.value) return null;
-    return sumarAniosSeguro(parseDateLocal(ui.primerPago.value), 1);
+    return addMonths(parseDateLocal(ui.primerPago.value), 11);
   }
 
   function sincronizarFechaPrimerAnualidad(forzar = false) {
@@ -63,7 +63,7 @@
 
     const heading = document.createElement('div');
     heading.className = 'anualidad-heading';
-    heading.innerHTML = '<strong>Anualidad</strong><small>Pagos adicionales programados una vez por año. La primera fecha se propone automáticamente a un año del primer pago y puede modificarse.</small>';
+    heading.innerHTML = '<strong>Anualidad</strong><small>Pagos adicionales programados una vez por año. La primera fecha se propone en la mensualidad número 12 y puede modificarse.</small>';
 
     const pagos = document.createElement('label');
     pagos.className = 'field';
@@ -86,7 +86,7 @@
     fecha.innerHTML = `
       <span>Fecha primer pago anual</span>
       <input id="fechaPrimerAnualidad" type="date" />
-      <small>Por defecto: un año después del primer pago. Si no coincide con una mensualidad, se aplica en el primer pago mensual con fecha igual o posterior.</small>
+      <small>Por defecto: la mensualidad número 12. Si no coincide con una mensualidad, se aplica en el primer pago mensual con fecha igual o posterior.</small>
     `;
 
     diasLabel.after(heading, pagos, importe, fecha);
