@@ -231,7 +231,7 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
     </details>
   </footer>
 
-  <script src="./app.js?v=20261222-anualidades-1"></script>
+  <script src="./app.js?v=20261223-compresion-1"></script>
   <script>
   (() => {
     'use strict';

@@ -839,9 +839,9 @@ async function generarPDF(opts = {}){
           const drawX = (pageWidth / 2) - (drawW / 2);
           const drawY = imgY + (boxH - drawH) / 2;
 
-          doc.addImage(firmaUrl, 'PNG', drawX, drawY, drawW, drawH);
+          doc.addImage(firmaUrl, 'PNG', drawX, drawY, drawW, drawH, 'firmaCliente', 'MEDIUM');
         } else {
-          doc.addImage(firmaUrl, 'PNG', x1, imgY, boxW, boxH);
+          doc.addImage(firmaUrl, 'PNG', x1, imgY, boxW, boxH, 'firmaCliente', 'MEDIUM');
         }
       }catch(e){}
     }
