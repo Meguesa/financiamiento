@@ -231,7 +231,7 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
     </details>
   </footer>
 
-  <script src="./app.js?v=20261223-compresion-1"></script>
+  <script src="./app.js?v=20261228-02b"></script>
   <script>
   (() => {
     'use strict';
@@ -286,7 +286,7 @@ $email = htmlspecialchars((string) ($user['email'] ?? ''), ENT_QUOTES, 'UTF-8');
     });
   })();
   </script>
-  <script src="./solicitud-integracion.js?v=20261222-anualidades-1"></script>
+  <script src="./solicitud-integracion.js?v=20261228-02b"></script>
   <script src="./pdf-anualidades.js?v=20260902-pdf-anualidades-1"></script>
 </body>
 </html>

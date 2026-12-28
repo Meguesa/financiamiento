@@ -349,7 +349,7 @@
     };
 
     baseResult = lastResult;
-    render(lastResult);
+    render(lastResult); document.dispatchEvent(new Event('jdjp:calculada'));
   };
 
   simularAbonoCapital = function simularAbonoConAnualidades() {
@@ -493,7 +493,7 @@
       pagosAnualesEfectivos: rows.filter((row) => row.anualidadTotal > 0).length
     };
 
-    render(lastResult);
+    render(lastResult); document.dispatchEvent(new Event('jdjp:calculada'));
 
     if (ui.togglePagos && ui.panelPagos) {
       ui.togglePagos.setAttribute('aria-expanded', 'true');

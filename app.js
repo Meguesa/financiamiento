@@ -401,7 +401,7 @@ function calcular(){
   };
 
   baseResult = lastResult;
-  render(lastResult);
+  render(lastResult); document.dispatchEvent(new Event('jdjp:calculada'));
 }
 
 /* ===== Sección 2: Abono a capital ===== */
@@ -509,7 +509,7 @@ function simularAbonoCapital(){
     abonoExtra: abonoAplicadoTotal
   };
 
-  render(lastResult);
+  render(lastResult); document.dispatchEvent(new Event('jdjp:calculada'));
 
   if (ui.togglePagos && ui.panelPagos){
     ui.togglePagos.setAttribute('aria-expanded', 'true');
@@ -524,7 +524,7 @@ function limpiarAbono(){
 
   if (baseResult){
     lastResult = baseResult;
-    render(lastResult);
+    render(lastResult); document.dispatchEvent(new Event('jdjp:calculada'));
   } else {
     ui.tablaBody.innerHTML = '';
     ui.btnPDF.disabled = true;
