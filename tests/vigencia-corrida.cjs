@@ -9,10 +9,20 @@ const document = {
   readyState:'loading',
   head:{appendChild(){}},
   createElement(){return {}},
-  getElementById(id){if(!controls.has(id)) controls.set(id,{disabled:false,textContent:'',addEventListener(){}});return controls.get(id)},
+  getElementById(id){
+    if(!controls.has(id)){
+      const control = {
+        disabled:false, textContent:'', className:'',
+        classList:{contains(name){return control.className.split(/\s+/).includes(name)}},
+        addEventListener(type,fn){this['on'+type]=fn}
+      };
+      controls.set(id,control);
+    }
+    return controls.get(id);
+  },
   addEventListener(name,fn){(listeners[name]??=[]).push(fn)}
 };
-const window = {location:{search:'?integracion=solicitud&folio=SV-2026-000001&total=100000&enganche=20000',origin:'https://qa.example.invalid'},addEventListener(){},setInterval(){return 1}};
+const window = {location:{pathname:'/financiamiento/',search:'?integracion=solicitud&folio=SV-2026-000001&total=100000&enganche=20000',origin:'https://qa.example.invalid'},addEventListener(){},setInterval(){return 1}};
 const sandbox=vm.createContext({document,window,URLSearchParams,console,lastResult:null,baseResult:null});
 vm.runInContext(source,sandbox);
 for(const id of ['total','engancheMonto','tasaAnual','meses','primerPago','pagosAnuales','importeAnualidad','fechaPrimerAnualidad']){
@@ -28,5 +38,16 @@ for(const fn of listeners.change) fn({target:{id:'abonoExtra'}});
 assert.equal(sandbox.lastResult,null);
 assert.equal(sandbox.baseResult.mode,'nueva');
 assert.match(source,/lastResult !== resultadoAplicado/);
-assert.match(source,/solicitud-venta\(\?:-qa\)\?/);
-console.log('Vigencia: 8 campos base, abono, protección durante PDF y retorno QA comprobados.');
+for(const [pathname,origin,allowed] of [
+  ['/solicitud-venta/',window.location.origin,true],
+  ['/solicitud-venta-qa/',window.location.origin,false],
+  ['/solicitud-venta/','https://otro.example.invalid',false]
+]){
+  const calls=[];
+  window.opener={closed:false,location:{pathname,origin},focus(){calls.push('focus')}};
+  window.confirm=()=>{calls.push('confirm');return true};
+  window.close=()=>calls.push('close');
+  document.getElementById('btnVolverSolicitud').onclick();
+  assert.deepEqual(calls,allowed?['confirm','focus','close']:[],origin+pathname);
+}
+console.log('Vigencia: 8 campos base, abono, control de PDF y retorno a SdV comprobados.');
